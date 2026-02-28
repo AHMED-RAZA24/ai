@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Login | MediConnect AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 flex items-center justify-center min-h-screen p-6">
+    <div class="max-w-md w-full bg-white rounded-[2.5rem] shadow-2xl p-10 border border-slate-100">
+        <div class="text-center mb-10">
+            <div class="text-blue-600 text-5xl mb-4"><i class="fas fa-lock"></i></div>
+            <h2 class="text-3xl font-black text-slate-900">Khush Amdeed</h2>
+            <p class="text-slate-500 mt-2">Identity Verify karke Dashboard kholen.</p>
+        </div>
+
+        <form id="login-verification" class="space-y-6">
+            <div>
+                <label class="block text-xs font-bold text-slate-400 uppercase mb-2 ml-1">Email Address</label>
+                <input type="email" id="log-email" required class="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none transition">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-400 uppercase mb-2 ml-1">Password</label>
+                <input type="password" id="log-pass" required class="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none transition">
+            </div>
+            <button type="submit" class="w-full bg-slate-900 text-white font-bold py-4 rounded-2xl shadow-lg hover:bg-black transition">Verify & Login</button>
+        </form>
+
+        <p class="text-center mt-10 text-slate-500 text-sm">
+            Create Account<a href="signup.html" class="text-blue-600 font-bold hover:underline">Naya Account Banaye</a>
+        </p>
+    </div>
+
+    <script>
+        // Login logic ke andar jab identity verify ho jaye:
+if (activeUser.userPass === inputPass) {
+    alert("Identity Verified!");
+    
+    // Role check karke sahi page par bhejna
+    if (activeUser.userRole === 'admin') {
+        window.location.href = 'admin.html';
+    } 
+    else if (activeUser.userRole === 'doctor') {
+        window.location.href = 'doctor.html';
+    } 
+    else if (activeUser.userRole === 'receptionist') {
+        window.location.href = 'reception.html'; // Ye line reception page par bhejegi
+    }
+}
+
+// Login logic ke andar jab identity verify ho jaye:
+if (activeUser.userPass === inputPass) {
+    alert("Identity Verified!");
+    
+    // Role check karke sahi page par bhejna
+    if (activeUser.userRole === 'admin') {
+        window.location.href = 'admin.html';
+    } 
+    else if (activeUser.userRole === 'doctor') {
+        window.location.href = 'doctor.html';
+    } 
+    else if (activeUser.userRole === 'receptionist') {
+        window.location.href = 'reception.html'; // Ye line reception page par bhejegi
+    }
+}
+        document.getElementById('login-verification').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inputMail = document.getElementById('log-email').value;
+            const inputPass = document.getElementById('log-pass').value;
+
+            const storedRecord = localStorage.getItem(inputMail);
+
+            if (storedRecord) {
+                const activeUser = JSON.parse(storedRecord);
+                if (activeUser.userPass === inputPass) {
+                    alert("Identity Verified!");
+                    if (activeUser.userRole === 'admin') window.location.href = 'admin.html';
+                    else if (activeUser.userRole === 'doctor') window.location.href = 'doctor.html';
+                    else if (activeUser.userRole === 'receptionist') window.location.href = 'reception.html';
+                } else {
+                    alert("Password ghalat hai!");
+                }
+            } else {
+                alert("Account nahi mila! Pehle Signup karen.");
+            }
+        });
+        
+    const loginForm = document.getElementById('login-verification');
+
+    loginForm.addEventListener('submit', function(e) {
+        e.preventDefault(); // Refresh rokne ke liye
+
+        const inputMail = document.getElementById('log-email').value;
+        const inputPass = document.getElementById('log-pass').value;
+
+        const storedRecord = localStorage.getItem(inputMail);
+
+        if (storedRecord) {
+            const activeUser = JSON.parse(storedRecord);
+            
+            if (activeUser.userPass === inputPass) {
+                // Role ko lowerCase kar rahe hain takay spelling ka masla na ho
+                const role = activeUser.userRole.toLowerCase();
+                
+                alert("Welcome! Redirecting to " + role + " panel...");
+
+                if (role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else if (role === 'doctor') {
+                    window.location.href = 'doctor.html';
+                } else if (role === 'receptionist') {
+                    window.location.href = 'reception.html';
+                } else {
+                    alert("Role not recognized!");
+                }
+            } else {
+                alert("Ghalat Password!");
+            }
+        } else {
+            alert("Account nahi mila! Pehle Signup karen.");
+        }
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Admin Panel | MediConnect AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 flex">
+    <aside class="w-64 h-screen bg-slate-900 text-white p-6 fixed">
+        <div class="text-2xl font-bold text-blue-400 mb-10"><i class="fas fa-chart-line mr-2"></i>Admin Panel</div>
+        <nav class="space-y-4">
+            <a href="#" class="block p-3 bg-blue-600 rounded-lg"><i class="fas fa-home mr-3"></i>Analytics</a>
+            <a href="manage-doctor.html" class="block p-3 hover:bg-slate-800 rounded-lg"><i class="fas fa-user-md mr-3"></i>Manage Doctors</a>
+            <a href="index.html" class="block p-3 text-red-400 mt-20"><i class="fas fa-sign-out-alt mr-3"></i>Logout</a>
+        </nav>
+    </aside>
+    <main class="ml-64 p-10 w-full">
+        <h1 class="text-3xl font-bold mb-8 text-slate-800">System Overview</h1>
+        <div class="grid grid-cols-4 gap-6 mb-10">
+            <div class="bg-white p-6 rounded-3xl shadow-sm border-b-4 border-blue-500">
+                <p class="text-slate-500 font-bold">Total Doctors</p>
+                <h3 class="text-3xl font-black">42</h3>
+            </div>
+            <div class="bg-white p-6 rounded-3xl shadow-sm border-b-4 border-green-500">
+                <p class="text-slate-500 font-bold">Revenue</p>
+                <h3 class="text-3xl font-black">Rs. 150k</h3>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-8">
+            <div class="bg-white p-8 rounded-3xl shadow-sm"><canvas id="loadChart"></canvas></div>
+            <div class="bg-white p-8 rounded-3xl shadow-sm"><canvas id="diseaseChart"></canvas></div>
+        </div>
+    </main>
+    
+    <script>
+        new Chart(document.getElementById('loadChart'), { type: 'line', data: { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], datasets: [{ label: 'Patient Traffic', data: [12, 19, 15, 25, 22], borderColor: '#3b82f6' }] } });
+        new Chart(document.getElementById('diseaseChart'), { type: 'pie', data: { labels: ['Flu', 'COVID', 'Allergy'], datasets: [{ data: [40, 20, 40], backgroundColor: ['#3b82f6', '#ef4444', '#10b981'] }] } });
+    </script>
+</body>
+</html>

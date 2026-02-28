@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Doctor Panel | MediConnect AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 flex">
+    <aside class="w-64 h-screen bg-white border-r p-6 fixed">
+        <div class="text-2xl font-bold text-blue-600 mb-10"><i class="fas fa-stethoscope mr-2"></i>Doctor</div>
+        <nav class="space-y-4 text-slate-600">
+            <a href="#" class="block p-3 bg-blue-50 text-blue-600 rounded-xl font-bold"><i class="fas fa-user-injured mr-3"></i>Patients</a>
+            <a href="index.html" class="block p-3 text-red-500"><i class="fas fa-power-off mr-3"></i>Logout</a>
+        </nav>
+    </aside>
+    <main class="ml-64 p-10 w-full grid grid-cols-3 gap-8">
+        <div class="col-span-2 space-y-8">
+            <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100">
+                <h2 class="text-xl font-bold mb-4 text-blue-600">AI Diagnosis Support</h2>
+                <textarea id="symptoms" class="w-full p-4 bg-slate-50 rounded-2xl mb-4 border-none focus:ring-2 focus:ring-blue-500" placeholder="Enter Symptoms..."></textarea>
+                <button onclick="askAI()" id="ai-btn" class="w-full bg-slate-900 text-white py-4 rounded-xl font-bold hover:bg-black transition">Ask Gemini AI</button>
+                <div id="ai-box" class="hidden mt-6 p-6 bg-blue-50 rounded-2xl border border-blue-100 italic text-slate-700"></div>
+            </div>
+            <div class="bg-white p-8 rounded-[2rem] shadow-sm">
+                <h2 class="text-xl font-bold mb-4">Prescription</h2>
+                <div class="border-t pt-4"><p class="text-slate-400 text-sm italic">Medicines will appear here after AI analysis...</p></div>
+            </div>
+        </div>
+        <div class="bg-white p-6 rounded-[2rem] shadow-sm">
+            <h3 class="font-bold mb-4">Today's Queue</h3>
+            <div class="p-4 bg-blue-600 text-white rounded-2xl mb-2 font-bold">Ali Ahmed <span class="block text-xs opacity-75">10:30 AM</span></div>
+            <div class="p-4 bg-slate-50 text-slate-600 rounded-2xl font-bold">Sara Khan <span class="block text-xs opacity-50">11:15 AM</span></div>
+        </div>
+    </main>
+    <script>
+        function askAI() {
+            const btn = document.getElementById('ai-btn');
+            const box = document.getElementById('ai-box');
+            btn.innerHTML = "Thinking...";
+            setTimeout(() => {
+                box.classList.remove('hidden');
+                box.innerHTML = "<strong>AI Suggestion:</strong> Potential Viral Fever. <br><strong>Urdu:</strong> Pani zyada prain aur rest karen.";
+                btn.innerHTML = "Ask Gemini AI";
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
